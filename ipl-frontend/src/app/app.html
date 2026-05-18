@@ -1,0 +1,106 @@
+<div class="min-h-screen bg-zinc-950 text-white p-10">
+
+  <div class="flex items-center justify-between mb-12">
+
+    <h1 class="text-5xl font-black tracking-tight">
+
+      🎬 Movie Dashboard
+
+    </h1>
+
+    <button
+      class="bg-red-500 hover:bg-red-600 px-5 py-3 rounded-xl font-semibold transition"
+    >
+      Explore
+    </button>
+
+  </div>
+
+  @if (loading()) {
+
+    <div class="text-xl animate-pulse">
+
+      Loading movies...
+
+    </div>
+
+  }
+
+  <div
+    class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10"
+  >
+
+    @for (movie of matches(); track $index) {
+
+      <div
+        class="bg-zinc-900 rounded-3xl overflow-hidden shadow-2xl border border-zinc-800 hover:scale-105 transition duration-300"
+      >
+
+        <div class="relative">
+
+          <img
+            [src]="movie.image"
+            class="w-full h-[450px] object-cover"
+          >
+
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"
+          ></div>
+
+          <div
+            class="absolute bottom-4 left-4"
+          >
+
+            <span
+              class="bg-yellow-400 text-black px-3 py-1 rounded-full text-sm font-bold"
+            >
+              ⭐ {{ movie.rating }}
+            </span>
+
+          </div>
+
+        </div>
+
+        <div class="p-6">
+
+          <h2
+            class="text-2xl font-bold leading-tight"
+          >
+
+            {{ movie.title }}
+
+          </h2>
+
+          <p
+            class="text-zinc-400 mt-4 line-clamp-4"
+          >
+
+            {{ movie.description }}
+
+          </p>
+
+          <div
+            class="flex items-center gap-4 mt-6 text-sm text-zinc-300"
+          >
+
+            <span>
+              📅 {{ movie.year }}
+            </span>
+
+            <span
+              class="bg-zinc-800 px-3 py-1 rounded-full"
+            >
+              {{ movie.type }}
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
+</div>
